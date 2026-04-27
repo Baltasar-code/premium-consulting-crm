@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Precision Lens | Consultant Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#004493",
+                        "on-tertiary": "#00363d",
+                        "on-tertiary-container": "#002f35",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#004f58",
+                        "surface-variant": "#343439",
+                        "on-primary": "#002e69",
+                        "surface": "#121317",
+                        "secondary-container": "#622599",
+                        "secondary-fixed": "#f0dbff",
+                        "on-secondary-fixed-variant": "#622599",
+                        "tertiary": "#00daf3",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "surface-dim": "#121317",
+                        "tertiary-container": "#009fb2",
+                        "outline": "#8b90a0",
+                        "on-secondary": "#4a0080",
+                        "inverse-surface": "#e3e2e7",
+                        "outline-variant": "#414755",
+                        "surface-container-lowest": "#0d0e12",
+                        "on-primary-container": "#00285c",
+                        "inverse-primary": "#005bc1",
+                        "error": "#ffb4ab",
+                        "primary-container": "#4b8eff",
+                        "on-surface-variant": "#c1c6d7",
+                        "surface-bright": "#38393d",
+                        "on-background": "#e3e2e7",
+                        "surface-container-high": "#292a2e",
+                        "primary": "#adc6ff",
+                        "primary-fixed": "#d8e2ff",
+                        "tertiary-fixed-dim": "#00daf3",
+                        "inverse-on-surface": "#2f3035",
+                        "on-tertiary-fixed": "#001f24",
+                        "on-secondary-container": "#d1a1ff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed": "#2c0050",
+                        "surface-container-highest": "#343439",
+                        "on-primary-fixed": "#001a41",
+                        "surface-container": "#1f1f24",
+                        "on-error": "#690005",
+                        "background": "#121317",
+                        "secondary": "#ddb7ff",
+                        "surface-tint": "#adc6ff",
+                        "surface-container-low": "#1a1b20",
+                        "tertiary-fixed": "#9cf0ff",
+                        "on-surface": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Outfit", "sans-serif"],
+                        "display": ["Outfit", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"],
+                        "outfit": ["Outfit", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #121317;
+            color: #e3e2e7;
+        }
+        .glass-card {
+            background: rgba(26, 27, 32, 0.6);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(65, 71, 85, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex min-h-screen overflow-x-hidden">
+<!-- NavigationDrawer (Shared Component) -->
+<aside class="hidden lg:flex flex-col h-screen sticky left-0 top-0 h-full w-72 border-r border-slate-800/20 bg-slate-950">
+<div class="px-8 py-10">
+<div class="flex items-center gap-3 mb-12">
+<div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">lens</span>
+</div>
+<h1 class="text-blue-500 font-black font-outfit text-xl tracking-tighter">THE PRECISION LENS</h1>
+</div>
+<nav class="flex flex-col gap-2">
+<div class="mb-4">
+<p class="font-outfit uppercase tracking-widest text-[10px] font-semibold text-slate-500 mb-4 px-4">Executive Suite</p>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-blue-400 bg-gradient-to-r from-blue-500/10 to-transparent border-l-2 border-blue-500 font-outfit uppercase tracking-widest text-[10px] font-semibold" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span> Dashboard
+                    </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-500 hover:text-blue-300 hover:bg-slate-900/50 transition-colors font-outfit uppercase tracking-widest text-[10px] font-semibold" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span> Clients
+                    </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-500 hover:text-blue-300 hover:bg-slate-900/50 transition-colors font-outfit uppercase tracking-widest text-[10px] font-semibold" href="#">
+<span class="material-symbols-outlined text-[20px]">account_tree</span> Pipeline
+                    </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-500 hover:text-blue-300 hover:bg-slate-900/50 transition-colors font-outfit uppercase tracking-widest text-[10px] font-semibold" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span> Projects
+                    </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-500 hover:text-blue-300 hover:bg-slate-900/50 transition-colors font-outfit uppercase tracking-widest text-[10px] font-semibold" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span> Reports
+                    </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-500 hover:text-blue-300 hover:bg-slate-900/50 transition-colors font-outfit uppercase tracking-widest text-[10px] font-semibold" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span> Settings
+                    </a>
+</div>
+</nav>
+</div>
+<div class="mt-auto px-8 py-8 border-t border-slate-800/20">
+<div class="flex items-center gap-4">
+<img alt="Marcus Sterling" class="w-12 h-12 rounded-full object-cover" data-alt="professional headshot of a senior male consultant with a confident expression in a sharp navy suit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc1-6tcDPfYQb06k0EWNen1v0RHxZ7jvENJf4yFy8anQF9eDQ-wE-2myuzEJrRXa_WBS7XlYL8z53sxV9gfS62hch_1Zt44-U2ESFWvsJ8Cx_6bhQNq48F0JSWIM5fp1CTJZj9C4dEWa5DAsvF0annSkh9U2UC37h2Jfgj4lNwXyxcY3XGSrf_SfoeaZzwqbU_7W08Zou0r_TxyJ8qdfTXa_3xPBuefKyWe6xaRpeWeasPLKYiGtFNtN6QElnjsavvR8D-AHB4Qus"/>
+<div>
+<p class="font-outfit font-bold text-sm text-on-surface">Marcus Sterling</p>
+<p class="font-outfit text-[10px] text-slate-500 uppercase tracking-widest">Principal Consultant</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 min-w-0 bg-surface">
+<!-- TopAppBar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] flex items-center justify-between px-8 py-4 lg:left-72 lg:w-[calc(100%-18rem)]">
+<div class="flex flex-col">
+<h2 class="font-outfit tracking-tight font-bold text-2xl text-on-surface">Dashboard</h2>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-[0.2em]">Operational Overview</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-4">
+<button class="px-6 py-2 bg-gradient-to-br from-primary to-primary-container text-on-primary-container font-outfit font-bold text-sm rounded-lg hover:scale-95 transition-all duration-200">
+                        Quick Action
+                    </button>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">search</span>
+</div>
+</div>
+</header>
+<div class="pt-28 pb-20 px-8 max-w-7xl mx-auto space-y-12">
+<!-- Hero Metrics / Summary Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Active Engagements -->
+<div class="glass-card p-8 rounded-xl shadow-lg relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-all"></div>
+<p class="font-outfit text-[10px] uppercase tracking-widest text-on-surface-variant mb-4">Active Engagements</p>
+<div class="flex items-end justify-between">
+<h3 class="font-display text-4xl font-black text-on-surface tracking-tighter">24</h3>
+<span class="text-tertiary flex items-center gap-1 text-sm font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12%
+                        </span>
+</div>
+</div>
+<!-- Total Pipeline -->
+<div class="glass-card p-8 rounded-xl shadow-lg relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary/5 rounded-full blur-2xl group-hover:bg-secondary/10 transition-all"></div>
+<p class="font-outfit text-[10px] uppercase tracking-widest text-on-surface-variant mb-4">Total Pipeline</p>
+<div class="flex items-end justify-between">
+<h3 class="font-display text-4xl font-black text-on-surface tracking-tighter">$1.2M</h3>
+<span class="text-tertiary flex items-center gap-1 text-sm font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> +5.4%
+                        </span>
+</div>
+</div>
+<!-- Lead Conversion -->
+<div class="glass-card p-8 rounded-xl shadow-lg relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary/5 rounded-full blur-2xl group-hover:bg-tertiary/10 transition-all"></div>
+<p class="font-outfit text-[10px] uppercase tracking-widest text-on-surface-variant mb-4">Lead Conversion</p>
+<div class="flex items-end justify-between">
+<h3 class="font-display text-4xl font-black text-on-surface tracking-tighter">18%</h3>
+<span class="text-error flex items-center gap-1 text-sm font-bold">
+<span class="material-symbols-outlined text-sm">trending_down</span> -2%
+                        </span>
+</div>
+</div>
+<!-- Client Satisfaction -->
+<div class="glass-card p-8 rounded-xl shadow-lg relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-all"></div>
+<p class="font-outfit text-[10px] uppercase tracking-widest text-on-surface-variant mb-4">Client Satisfaction</p>
+<div class="flex items-end justify-between">
+<h3 class="font-display text-4xl font-black text-on-surface tracking-tighter">98%</h3>
+<span class="text-tertiary flex items-center gap-1 text-sm font-bold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">stars</span> TOP
+                        </span>
+</div>
+</div>
+</section>
+<!-- Main Content Bento Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Revenue Forecast Chart -->
+<div class="col-span-12 lg:col-span-8 glass-card rounded-xl p-8 shadow-xl">
+<div class="flex items-center justify-between mb-12">
+<div>
+<h4 class="font-outfit text-xl font-bold text-on-surface">Revenue Forecast vs Actual</h4>
+<p class="text-xs text-on-surface-variant mt-1">Fiscal Year 2024 Performance</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Forecast</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Actual</span>
+</div>
+</div>
+</div>
+<div class="h-72 w-full relative flex items-end justify-between px-4">
+<!-- Mock Chart Visualization -->
+<div class="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-transparent rounded-lg m-4"></div>
+<div class="w-full h-full flex items-end justify-around gap-2 pb-6 border-b border-outline-variant/20">
+<!-- SVG Path for actual line chart look -->
+<svg class="absolute bottom-0 left-0 w-full h-full p-4 overflow-visible" preserveaspectratio="none">
+<path d="M0,150 Q100,120 200,160 T400,100 T600,80 T800,120" fill="none" stroke="rgba(173, 198, 255, 0.4)" stroke-width="2"></path>
+<path d="M0,160 Q100,130 200,150 T400,90 T600,70 T800,110" fill="none" stroke="#00daf3" stroke-width="3"></path>
+</svg>
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-4 bg-primary/20 h-32 rounded-t-sm"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">JAN</span>
+</div>
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-4 bg-primary/20 h-40 rounded-t-sm"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">FEB</span>
+</div>
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-4 bg-primary/20 h-52 rounded-t-sm"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">MAR</span>
+</div>
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-4 bg-primary/20 h-36 rounded-t-sm"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">APR</span>
+</div>
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-4 bg-primary/20 h-60 rounded-t-sm"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">MAY</span>
+</div>
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-4 bg-primary/20 h-48 rounded-t-sm"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">JUN</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Resource Allocation Donut -->
+<div class="col-span-12 lg:col-span-4 glass-card rounded-xl p-8 shadow-xl flex flex-col items-center text-center">
+<h4 class="font-outfit text-xl font-bold text-on-surface w-full text-left mb-8">Resource Allocation</h4>
+<div class="relative w-48 h-48 mb-10">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="rgba(65, 71, 85, 0.2)" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#adc6ff" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#00daf3" stroke-dasharray="251.2" stroke-dashoffset="188.4" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display text-2xl font-black">84%</span>
+<span class="text-[10px] text-on-surface-variant uppercase">Utilized</span>
+</div>
+</div>
+<div class="w-full space-y-4">
+<div class="flex justify-between items-center px-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-xs text-on-surface-variant">Tech Consulting</span>
+</div>
+<span class="text-xs font-bold">45%</span>
+</div>
+<div class="flex justify-between items-center px-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-xs text-on-surface-variant">Strategy &amp; Ops</span>
+</div>
+<span class="text-xs font-bold">25%</span>
+</div>
+<div class="flex justify-between items-center px-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span class="text-xs text-on-surface-variant">Unallocated</span>
+</div>
+<span class="text-xs font-bold">30%</span>
+</div>
+</div>
+</div>
+<!-- Client Pipeline List -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<div class="flex items-center justify-between px-2">
+<h4 class="font-outfit text-xl font-bold text-on-surface">Lead Pipeline</h4>
+<button class="text-primary text-sm font-bold flex items-center gap-2">View CRM Full Board <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+<div class="glass-card rounded-xl overflow-hidden shadow-xl">
+<table class="w-full text-left">
+<thead class="bg-surface-container-high/50 border-b border-outline-variant/10">
+<tr>
+<th class="px-8 py-4 font-outfit text-[10px] uppercase tracking-widest text-on-surface-variant">Client Entity</th>
+<th class="px-8 py-4 font-outfit text-[10px] uppercase tracking-widest text-on-surface-variant">Status</th>
+<th class="px-8 py-4 font-outfit text-[10px] uppercase tracking-widest text-on-surface-variant text-right">Value</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center font-bold text-primary">SV</div>
+<div>
+<p class="font-bold text-on-surface">Skyline Ventures</p>
+<p class="text-xs text-on-surface-variant">Series B Digital Transformation</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-[10px] font-bold uppercase tracking-wide">Negotiation</span>
+</td>
+<td class="px-8 py-5 text-right font-display font-bold text-on-surface">
+                                        $450,000
+                                    </td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center font-bold text-tertiary">NM</div>
+<div>
+<p class="font-bold text-on-surface">NeoMedia Corp</p>
+<p class="text-xs text-on-surface-variant">Cloud Migration Strategy</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 rounded-full bg-tertiary/10 text-tertiary text-[10px] font-bold uppercase tracking-wide">Proposal</span>
+</td>
+<td class="px-8 py-5 text-right font-display font-bold text-on-surface">
+                                        $210,000
+                                    </td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center font-bold text-primary">HL</div>
+<div>
+<p class="font-bold text-on-surface">Helios Logistics</p>
+<p class="text-xs text-on-surface-variant">Supply Chain Optimization</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 rounded-full bg-outline-variant/20 text-on-surface-variant text-[10px] font-bold uppercase tracking-wide">Discovery</span>
+</td>
+<td class="px-8 py-5 text-right font-display font-bold text-on-surface">
+                                        $125,000
+                                    </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Quick Actions / Consultant Pulse -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<div class="glass-card rounded-xl p-8 shadow-xl bg-gradient-to-br from-secondary-container/20 to-transparent">
+<h4 class="font-outfit text-xl font-bold text-on-surface mb-6">Quick Actions</h4>
+<div class="flex flex-col gap-4">
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-highest/50 rounded-lg group hover:bg-primary/10 transition-all">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">person_add</span>
+<span class="font-outfit font-bold text-sm">Add New Lead</span>
+</div>
+<span class="material-symbols-outlined text-xs text-outline-variant group-hover:text-primary">arrow_forward_ios</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-highest/50 rounded-lg group hover:bg-tertiary/10 transition-all">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-tertiary">summarize</span>
+<span class="font-outfit font-bold text-sm">Generate Report</span>
+</div>
+<span class="material-symbols-outlined text-xs text-outline-variant group-hover:text-tertiary">arrow_forward_ios</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-highest/50 rounded-lg group hover:bg-primary/10 transition-all">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">event_upcoming</span>
+<span class="font-outfit font-bold text-sm">Schedule Discovery Call</span>
+</div>
+<span class="material-symbols-outlined text-xs text-outline-variant group-hover:text-primary">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Consultant Pulse (Signature Component) -->
+<div class="glass-card rounded-xl p-8 relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary rounded-full blur-3xl"></div>
+<div class="absolute bottom-0 left-0 w-32 h-32 bg-primary rounded-full blur-3xl"></div>
+</div>
+<div class="relative z-10">
+<p class="font-outfit uppercase tracking-widest text-[10px] font-semibold text-tertiary mb-2">Pulse Check</p>
+<h5 class="text-lg font-bold text-on-surface mb-6 tracking-tight">Active Pipeline Velocity</h5>
+<div class="flex items-center gap-4 mb-4">
+<div class="flex-1 h-2 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-tertiary to-primary-container w-3/4 rounded-full"></div>
+</div>
+<span class="text-sm font-bold text-tertiary">75%</span>
+</div>
+<p class="text-xs text-on-surface-variant italic">Lead velocity is currently 15% higher than previous quarter average.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Shared Component for Mobile) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-slate-950/90 backdrop-blur-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.4)] z-50 rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-blue-400 bg-blue-500/10 rounded-xl px-4 py-1 scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-outfit text-[10px] font-medium tracking-wide">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 scale-90">
+<span class="material-symbols-outlined">group</span>
+<span class="font-outfit text-[10px] font-medium tracking-wide">Clients</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 scale-90">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-outfit text-[10px] font-medium tracking-wide">Pipeline</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 scale-90">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-outfit text-[10px] font-medium tracking-wide">Reports</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 scale-90">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-outfit text-[10px] font-medium tracking-wide">Menu</span>
+</div>
+</nav>
+</body></html>
